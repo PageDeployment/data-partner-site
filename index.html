@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Paid for Your Company's Data | Data Partnership Program</title>
+<meta name="description" content="Survey complete. See whether your company qualifies for an AI data partnership program that pays established companies $100K–$2M+ for their operational data.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231849c6'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='900' font-size='36' text-anchor='middle' fill='%23ffffff'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: white, blue-accented page for business owners. Hero copy + live payout calculator,
+   then example businesses, proof sections and a pinned call-to-action bar. */
+:root {
+  --bg: #ffffff; --tint: #f3f6fb; --tint-2: #e8eef8; --line: #dbe2ee; --line-2: #c7d2e3;
+  --ink: #0f1d33; --text: #26354d; --muted: #5a6880; --faint: #7d899c;
+  --blue: #1849c6; --blue-dark: #12389b; --blue-soft: #e9f0fd; --good: #13804f; --good-soft: #e6f5ed;
+  --warn: #9a5b00; --warn-soft: #fdf3e2; --bad: #b4322a; --bad-soft: #fbeceb;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; padding-bottom: 84px; }
+a { color: var(--blue); }
+h1, h2, h3 { color: var(--ink); margin: 0; text-wrap: balance; }
+h1, h2 { font-family: var(--serif); font-weight: 700; }
+h3 { font-family: var(--sans); font-weight: 700; }
+p { margin: 0; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); }
+.eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+
+/* top bar */
+.top { border-bottom: 1px solid var(--line); background: var(--bg); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.steps { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.step { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.dot { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; border: 1px solid var(--line-2); background: var(--bg); }
+.step.done .dot { background: var(--good); border-color: var(--good); color: #fff; }
+.step.now { color: var(--ink); font-weight: 700; }
+.step.now .dot { border-color: var(--blue); background: var(--blue); color: #fff; }
+.bar { width: 28px; height: 1px; background: var(--line-2); }
+.partner { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.partner svg { color: var(--good); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; padding: 56px 0 72px; background: var(--tint); }
+.hero::before { content: ""; position: absolute; inset: 0 0 0 34%; background: url("https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1800&q=70") 60% 30% / cover no-repeat; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--tint) 34%, rgba(243,246,251,.82) 52%, rgba(243,246,251,.45) 78%, rgba(243,246,251,.35) 100%), linear-gradient(0deg, var(--bg) 0%, rgba(255,255,255,0) 22%); }
+.hero .wrap { position: relative; z-index: 1; }
+.trust { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.trust li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.9); border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--ink); box-shadow: 0 1px 2px rgba(15,29,51,.05); }
+.trust svg { color: var(--blue); flex: none; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.hero h1 { font-size: clamp(38px, 4.6vw, 60px); line-height: 1.05; letter-spacing: -.015em; margin-top: 14px; }
+.hero h1 em { font-style: normal; color: var(--blue); white-space: nowrap; }
+.lede { margin-top: 20px; font-size: 20px; color: var(--text); max-width: 36ch; }
+.cta { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 26px; border-radius: 10px; background: var(--blue); color: #fff; font: 700 17px var(--sans); text-decoration: none; box-shadow: 0 8px 20px rgba(24,73,198,.22); transition: background .15s ease, transform .15s ease; }
+.cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+.cta:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.hero .cta { margin-top: 30px; }
+.fine { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 46ch; }
+.assure { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 12px; }
+.assure li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+.assure svg { flex: none; color: var(--good); margin-top: 3px; }
+.assure b { color: var(--ink); }
+
+/* calculator: one question per step */
+.calc { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 28px; box-shadow: 0 24px 60px -24px rgba(15,29,51,.22); }
+.calc h2 { font-size: 26px; line-height: 1.2; }
+.start-here { display: inline-block; margin-bottom: 12px; padding: 6px 14px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.q-count { font-family: var(--sans); font-size: 17px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.progress { margin-top: 18px; height: 6px; border-radius: 999px; background: var(--tint-2); overflow: hidden; }
+.progress i { display: block; height: 100%; width: 33%; background: var(--blue); border-radius: inherit; transition: width .3s ease; }
+.count { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.pane { margin-top: 22px; }
+.q { font: 700 21px/1.3 var(--sans); color: var(--ink); }
+.opts { display: grid; gap: 10px; margin-top: 16px; }
+.opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 18px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--bg); color: var(--ink); font: 600 17px var(--sans); text-align: left; cursor: pointer; transition: border-color .12s ease, background .12s ease; }
+.opt span { font-size: 14px; font-weight: 400; color: var(--muted); }
+.opt::after { content: "→"; color: var(--blue); font-weight: 700; }
+.opt:hover, .opt[aria-pressed=true] { border-color: var(--blue); background: var(--blue-soft); }
+.back, .restart { margin-top: 16px; padding: 8px 0; border: 0; background: none; color: var(--blue); font: 600 15px var(--sans); cursor: pointer; }
+.result { padding: 20px; border-radius: 12px; background: var(--tint); border: 1px solid var(--line); }
+.summary { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.result .label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.amount { margin: 4px 0 10px; font: 700 clamp(32px, 3.8vw, 42px)/1.1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+.declined-title { display: none; font: 700 24px/1.25 var(--serif); color: var(--ink); }
+.result[data-fit=no] .declined-title { display: block; }
+.result[data-fit=no] .label, .result[data-fit=no] .amount, .result[data-fit=no] .tag, .result[data-fit=no] .cta, .result[data-fit=no] .note { display: none; }
+body.declined .sticky { display: none; }
+.tag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.tag i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.result[data-fit=strong] .tag { color: var(--good); background: var(--good-soft); }
+.result[data-fit=maybe] .tag { color: var(--warn); background: var(--warn-soft); }
+.result[data-fit=no] .tag { color: var(--bad); background: var(--bad-soft); }
+.result .why { margin-top: 10px; font-size: 15px; }
+.result .cta { width: 100%; margin-top: 18px; }
+.result .note { margin-top: 12px; font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .progress i, .opt { transition: none; } }
+
+/* sections */
+section.band { padding: 88px 0; border-top: 1px solid var(--line); }
+section.tinted { background: var(--tint); }
+.band h2 { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.1; letter-spacing: -.01em; margin-top: 10px; max-width: 22ch; }
+.band .intro { margin-top: 16px; color: var(--muted); max-width: 64ch; font-size: 18px; }
+.grid { display: grid; gap: 16px; margin-top: 40px; }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-width: 0; }
+.card h3 { font-size: 18px; }
+.card p { margin-top: 8px; font-size: 16px; color: var(--muted); }
+.ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--blue-soft); color: var(--blue); margin-bottom: 16px; }
+
+/* example businesses */
+.biz { display: flex; flex-direction: column; overflow: hidden; }
+.biz-img { display: block; width: calc(100% + 48px); max-width: none; height: auto; aspect-ratio: 8 / 5; object-fit: cover; margin: -24px -24px 18px; background: var(--tint-2); }
+.biz .kind { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--blue); }
+.biz h3 { margin-top: 6px; font-size: 20px; }
+.biz dl { margin: 16px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 15px; }
+.biz dt { color: var(--muted); }
+.biz dd { margin: 0; color: var(--ink); font-weight: 600; text-align: right; }
+.biz dt.sys { grid-column: 1 / -1; margin-top: 4px; }
+.biz dd.sys { grid-column: 1 / -1; text-align: left; font-weight: 400; color: var(--text); margin-top: -4px; }
+.biz .est { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.biz dl { margin-bottom: 18px; }
+.biz .est span { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.biz .est b { display: block; margin-top: 2px; font: 700 26px/1.15 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+.biz button { margin-top: auto; padding: 11px; border-radius: 9px; border: 1px solid var(--blue); background: var(--bg); color: var(--blue); font: 700 15px var(--sans); cursor: pointer; }
+.biz .est + button { margin-top: 16px; }
+.biz button:hover { background: var(--blue-soft); }
+.disclaim { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+ol.flow { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+ol.flow li { counter-increment: s; padding: 22px 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; min-width: 0; }
+ol.flow li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; font-size: 15px; }
+ol.flow h3 { font-size: 17px; margin-top: 14px; }
+ol.flow p { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.who { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+ul.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+ul.checks li { display: flex; gap: 14px; padding: 18px 20px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+ul.checks svg { flex: none; color: var(--good); margin-top: 3px; }
+ul.checks b { display: block; color: var(--ink); }
+ul.checks span { color: var(--muted); font-size: 15px; }
+.safety { margin-top: 28px; display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; border-radius: 12px; background: var(--blue-soft); border: 1px solid #c9d8f6; }
+.safety svg { flex: none; color: var(--blue); margin-top: 2px; }
+.safety b { color: var(--ink); }
+details.qa { border-bottom: 1px solid var(--line); }
+details.qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 18px; padding: 20px 0; font: 700 18px var(--sans); color: var(--ink); }
+details.qa summary::-webkit-details-marker { display: none; }
+details.qa summary::after { content: "+"; color: var(--blue); font-size: 24px; line-height: .9; }
+details.qa[open] summary::after { content: "−"; }
+details.qa p { padding: 0 0 20px; color: var(--muted); max-width: 72ch; }
+.faq { margin-top: 28px; border-top: 1px solid var(--line); }
+.closing { text-align: center; }
+.closing h2, .closing .intro { margin-left: auto; margin-right: auto; }
+.closing .cta { margin-top: 28px; }
+
+/* locked buttons until the three questions are answered */
+.cta[aria-disabled=true] { background: #a9b8d8; box-shadow: none; cursor: not-allowed; transform: none; }
+.cta[aria-disabled=true] .arrow { display: none; }
+.cta[aria-disabled=true]::before { content: ""; width: 14px; height: 16px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M3 7V5a4 4 0 0 1 8 0v2h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm2 0h4V5a2 2 0 0 0-4 0z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16'%3E%3Cpath d='M3 7V5a4 4 0 0 1 8 0v2h1a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm2 0h4V5a2 2 0 0 0-4 0z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.lock-note { margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--blue); }
+body.unlocked .lock-note, body:not(.unlocked) .unlock-only, body.unlocked .lock-only { display: none; }
+.hint { margin-top: 10px; padding: 10px 12px; border-radius: 8px; background: var(--warn-soft); color: var(--warn); font-size: 14px; font-weight: 600; }
+
+/* sample record, before and after */
+.sample { margin-top: 36px; border: 1px solid var(--line); border-radius: 16px; background: var(--bg); box-shadow: 0 24px 60px -30px rgba(15,29,51,.25); overflow: hidden; }
+.tabs { display: flex; gap: 4px; padding: 10px; border-bottom: 1px solid var(--line); background: var(--tint); overflow-x: auto; }
+.tabs button { flex: none; padding: 9px 14px; border-radius: 8px; border: 0; background: none; color: var(--muted); font: 600 15px var(--sans); cursor: pointer; }
+.tabs button[aria-selected=true] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 3px rgba(15,29,51,.12); }
+.panes2 { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+.side { padding: 22px 24px; min-width: 0; }
+.side-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+.side-head b { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.side-head span { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.side.orig .side-head span { background: var(--warn-soft); color: var(--warn); }
+.side.shared .side-head span { background: var(--good-soft); color: var(--good); }
+.side.shared { background: #fbfcfe; }
+.arrow-col { display: grid; place-items: center; padding: 0 4px; color: var(--blue); border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: var(--tint); }
+.doc { font-size: 14.5px; line-height: 1.6; color: var(--text); overflow-wrap: anywhere; }
+.doc .meta { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed var(--line-2); }
+.doc .meta dt { color: var(--muted); }
+.doc .meta dd { margin: 0; color: var(--ink); }
+.doc p + p, .doc ol { margin-top: 8px; }
+.doc ol { padding-left: 20px; margin-bottom: 0; }
+.pii { background: #fde7c4; color: #6b3e00; border-radius: 4px; padding: 0 3px; }
+.tok { background: var(--blue-soft); color: var(--blue-dark); border-radius: 4px; padding: 0 4px; font-weight: 600; white-space: nowrap; }
+.sample-foot { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 14px 24px; border-top: 1px solid var(--line); background: var(--tint); font-size: 13.5px; color: var(--muted); }
+.sample-foot i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 760px) {
+  .panes2 { grid-template-columns: minmax(0, 1fr); }
+  .arrow-col { border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 6px; }
+  .arrow-col svg { transform: rotate(90deg); }
+  .side { padding: 18px; }
+}
+
+/* "Great news" handoff popup */
+.handoff { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 18px; color: var(--text); background: var(--bg); box-shadow: 0 40px 100px rgba(15,29,51,.35); overflow: auto; }
+.handoff::backdrop { background: rgba(15,29,51,.55); backdrop-filter: blur(3px); }
+.handoff-top { padding: 28px 28px 22px; background: linear-gradient(180deg, var(--blue-soft), var(--bg)); text-align: center; }
+.handoff-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--good); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.handoff h2 { margin-top: 14px; font-size: 30px; line-height: 1.15; }
+.handoff-top p { margin-top: 8px; font-size: 17px; color: var(--text); }
+.handoff-body { padding: 4px 28px 26px; }
+.handoff ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: h; }
+.handoff li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; counter-increment: h; }
+.handoff li::before { content: counter(h); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 700; }
+.handoff li b { display: block; color: var(--ink); }
+.handoff li span { font-size: 15px; color: var(--muted); }
+.handoff li.first b::after { content: "Do this first"; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 2px; }
+.handoff .go { width: 100%; margin-top: 22px; }
+.countdown { margin-top: 12px; text-align: center; font-size: 14px; color: var(--muted); }
+.countdown b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.count-bar { margin-top: 8px; height: 4px; border-radius: 999px; background: var(--tint-2); overflow: hidden; }
+.count-bar i { display: block; height: 100%; width: 100%; background: var(--blue); transform-origin: left; }
+.stay { display: block; margin: 12px auto 0; padding: 8px; border: 0; background: none; color: var(--blue); font: 600 15px var(--sans); cursor: pointer; }
+@media (max-width: 640px) { .handoff-top { padding: 24px 20px 18px; } .handoff-body { padding: 4px 20px 22px; } .handoff h2 { font-size: 26px; } }
+
+.disclose { padding: 40px 0; border-top: 1px solid var(--line); background: var(--tint); font-size: 14px; color: var(--muted); }
+.disclose p + p { margin-top: 10px; }
+.disclose b { color: var(--ink); }
+
+.sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px rgba(15,29,51,.06); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.sticky .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+.sticky p { font-size: 15px; color: var(--muted); }
+.sticky p b { color: var(--ink); }
+.sticky .cta { padding: 13px 22px; font-size: 16px; white-space: nowrap; box-shadow: none; }
+
+@media (max-width: 1040px) {
+  .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  ol.flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .hero .wrap, .who { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  /* phones: headline, key facts, then the questions straight away */
+  .hero::before { inset: 0; background-position: 70% 20%; }
+  .hero::after { background: linear-gradient(180deg, rgba(243,246,251,.9) 0%, rgba(243,246,251,.94) 40%, var(--bg) 100%); }
+  .hero .wrap { gap: 0; }
+  .hero-copy { display: contents; }
+  .hero-copy > * { order: 5; }
+  .hero-copy > .eyebrow { order: 1; }
+  .hero-copy > h1 { order: 2; }
+  .hero-copy > .trust { order: 3; margin: 18px 0 22px; }
+  .hero .calc { order: 4; }
+  .hero-copy > .lede { margin-top: 28px; }
+  .hero .start-q { display: none; }
+  .trust li { font-size: 13px; padding: 6px 10px; }
+  body { font-size: 16px; padding-bottom: 76px; }
+  .partner, .label-long { display: none; }
+  .hero { padding: 32px 0 56px; }
+  .hero h1 { font-size: 10.4vw; }
+  .lede { font-size: 18px; }
+  .hero .cta { width: 100%; }
+  .calc { padding: 22px 18px; }
+  section.band { padding: 60px 0; }
+  .g4, .g3, .g2, ol.flow { grid-template-columns: minmax(0, 1fr); }
+  .sticky .wrap { min-height: 68px; }
+  .sticky p { display: none; }
+  .sticky .cta { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .cta { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="steps" aria-label="Your progress">
+      <span class="step done"><span class="dot" aria-hidden="true">✓</span><span>Survey<span class="label-long"> complete</span></span></span>
+      <span class="bar" aria-hidden="true"></span>
+      <span class="step now"><span class="dot" aria-hidden="true">2</span><span>See your range</span></span>
+      <span class="bar" aria-hidden="true"></span>
+      <span class="step"><span class="dot" aria-hidden="true">3</span><span>Apply</span></span>
+    </div>
+    <p class="partner"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>Independent referral partner</p>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow" id="greeting">Thanks for completing the survey</p>
+        <h1>Your company's records could be worth <em>$100K–$2M+</em></h1>
+        <p class="lede"><strong>Get paid for the operating records your business already owns.</strong> Our AI data partner licenses a copy to train AI. Your business keeps running as usual, and you keep ownership.</p>
+        <ul class="trust" aria-label="Key facts">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5.5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>No cost to apply</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 4l9 6.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M10 20v-5h4v5"></path></svg>You keep ownership</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Customer details removed</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Paid within 30 days of invoice</li>
+        </ul>
+        <a class="cta lock-only start-q" href="#calc">Start the 3 questions <span aria-hidden="true">→</span></a>
+        <a class="cta unlock-only" data-ref href="#">See if your company qualifies <span class="arrow" aria-hidden="true">→</span></a>
+        <p class="fine unlock-only">Opens our data partner's company registration. They review every company and set each offer individually.</p>
+        <ul class="assure">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><b>You keep ownership</b> of your data. Our partner licenses an agreed copy.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><b>Your customers’ contact details are removed.</b> Names, emails, phone numbers and addresses are stripped out before your data is used.</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span><b>Terms agreed in writing</b> before any data changes hands.</span></li>
+        </ul>
+      </div>
+
+      <div class="calc" id="calc" aria-labelledby="calc-title">
+        <div class="calc-head">
+          <p class="start-here" id="pill" aria-live="polite">Start here first · Question 1 of 3</p>
+          <h2 id="calc-title">Let’s see how much your data could be worth <span class="q-count">(3 questions)</span></h2>
+          <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+          <p class="hint" id="hint" hidden>Answer these 3 questions first to unlock your link.</p>
+        </div>
+
+        <div class="pane" data-step="1">
+          <p class="q" id="q1">What industry is your business in?</p>
+          <div class="opts" role="group" aria-labelledby="q1" data-key="ind">
+            <button type="button" class="opt" data-v="accounting"><b>Accounting and finance</b></button>
+            <button type="button" class="opt" data-v="legal"><b>Legal</b></button>
+            <button type="button" class="opt" data-v="medical"><b>Medical and healthcare</b></button>
+            <button type="button" class="opt" data-v="tech"><b>Engineering and technology</b></button>
+            <button type="button" class="opt" data-v="services"><b>Professional services</b></button>
+            <button type="button" class="opt" data-v="trades"><b>Trades and home services</b></button>
+            <button type="button" class="opt" data-v="other"><b>Something else</b></button>
+          </div>
+        </div>
+
+        <div class="pane" data-step="2" hidden>
+          <p class="q" id="q2">How many full-time employees do you have?</p>
+          <div class="opts" role="group" aria-labelledby="q2" data-key="emp">
+            <button type="button" class="opt" data-v="20"><b>Under 30</b></button>
+            <button type="button" class="opt" data-v="40"><b>30 to 49</b></button>
+            <button type="button" class="opt" data-v="75"><b>50 to 99</b></button>
+            <button type="button" class="opt" data-v="175"><b>100 to 249</b></button>
+            <button type="button" class="opt" data-v="375"><b>250 to 499</b></button>
+            <button type="button" class="opt" data-v="500"><b>500 or more</b></button>
+          </div>
+          <button type="button" class="back">← Back</button>
+        </div>
+
+        <div class="pane" data-step="3" hidden>
+          <p class="q" id="q3">How many years of business records do you have?</p>
+          <div class="opts" role="group" aria-labelledby="q3" data-key="yrs">
+            <button type="button" class="opt" data-v="1"><b>Less than 2 years</b></button>
+            <button type="button" class="opt" data-v="3"><b>2 to 4 years</b></button>
+            <button type="button" class="opt" data-v="7"><b>5 to 9 years</b></button>
+            <button type="button" class="opt" data-v="12"><b>10 years or more</b></button>
+          </div>
+          <button type="button" class="back">← Back</button>
+        </div>
+
+        <div class="pane result" data-step="4" id="result" data-fit="strong" hidden aria-live="polite">
+          <p class="summary" id="r-summary"></p>
+          <h3 class="declined-title">We can’t accept your data at this time.</h3>
+          <span class="label">Your potential range</span>
+          <p class="amount" id="r-amount"></p>
+          <span class="tag"><i aria-hidden="true"></i><span id="r-tag"></span></span>
+          <p class="why" id="r-text"></p>
+          <a class="cta" data-ref href="#">Get your real offer <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="note">Based on our partner’s published $100K–$2M+ range and the factors it weighs, assuming records in about three business systems. Final offers are set by our partner after review.</p>
+          <button type="button" class="restart">Start over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="examples">
+    <div class="wrap">
+      <p class="eyebrow">Businesses like yours</p>
+      <h2>See where businesses like yours could land.</h2>
+      <p class="intro">Eight typical company profiles run through the same calculator. Tap one to see its result, or answer the three questions above for your own.</p>
+      <div class="grid g4" id="biz-grid"></div>
+      <p class="disclaim">Example company profiles, not past deals. Final offers are set by our partner after review. Photos from Unsplash.</p>
+    </div>
+  </section>
+
+  <section class="band tinted" id="sample">
+    <div class="wrap">
+      <p class="eyebrow">See a sample</p>
+      <h2>What your data looks like before and after.</h2>
+      <p class="intro">Your original records stay in your systems. An agreed copy is shared, with names, contact details and other identifiers replaced. The know-how, the steps and the decisions stay intact, and that is what's valuable.</p>
+      <div class="sample">
+        <div class="tabs" role="tablist" aria-label="Sample record type">
+          <button type="button" role="tab" id="tab-email" aria-controls="sample-panes" aria-selected="true" data-sample="email">Email thread</button>
+          <button type="button" role="tab" id="tab-ticket" aria-controls="sample-panes" aria-selected="false" data-sample="ticket">Support ticket</button>
+          <button type="button" role="tab" id="tab-sop" aria-controls="sample-panes" aria-selected="false" data-sample="sop">Procedure (SOP)</button>
+          <button type="button" role="tab" id="tab-crm" aria-controls="sample-panes" aria-selected="false" data-sample="crm">CRM record</button>
+        </div>
+        <div class="panes2" id="sample-panes" role="tabpanel" aria-labelledby="tab-email">
+          <div class="side orig"><div class="side-head"><b>Your original</b><span>Stays with you</span></div><div class="doc" id="s-orig"></div></div>
+          <div class="arrow-col" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></div>
+          <div class="side shared"><div class="side-head"><b>What's shared</b><span>De-identified copy</span></div><div class="doc" id="s-shared"></div></div>
+        </div>
+        <div class="sample-foot"><span><i style="background:#fde7c4"></i>Identifying details in your original</span><span><i style="background:var(--blue-soft)"></i>Replaced in the shared copy</span><span>Sample with fictional people and companies.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="data">
+    <div class="wrap">
+      <p class="eyebrow">What our partner pays for</p>
+      <h2>The everyday records your business already keeps.</h2>
+      <p class="intro">AI developers can't find this on the public internet. It lives inside real companies and shows how work actually gets done.</p>
+      <div class="grid g3">
+        <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><path d="M14 3v6h6M8 13h8M8 17h5"></path></svg></div><h3>Procedures and process docs</h3><p>Standard operating procedures, templates and step-by-step workflows.</p></div>
+        <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></div><h3>Internal communications</h3><p>How your team discusses problems, decisions and handoffs.</p></div>
+        <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h10v4H4zM4 17h13v2H4z"></path></svg></div><h3>Project histories</h3><p>How projects were planned, run and delivered.</p></div>
+        <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 20a6 6 0 0 0-2.5-4.9"></path></svg></div><h3>Customer records</h3><p>CRM history and the commercial context behind each account.</p></div>
+        <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"></path><path d="M9 20h6"></path></svg></div><h3>Support tickets</h3><p>Real customer questions and how your team solved them.</p></div>
+        <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"></path><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"></path></svg></div><h3>Knowledge bases</h3><p>Internal wikis, playbooks and operating frameworks.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band tinted" id="how">
+    <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2>A clear process, with payment terms up front.</h2>
+      <ol class="flow">
+        <li><h3>Register</h3><p>Create your company account through the partner link. It's free.</p></li>
+        <li><h3>Short AI interview</h3><p>Helps our partner judge whether your data is a good fit.</p></li>
+        <li><h3>Agree terms</h3><p>Qualifying companies move to partnership discussions and a written agreement.</p></li>
+        <li><h3>Share the agreed data</h3><p>Our partner handles de-identification. You don't anonymize anything first.</p></li>
+        <li><h3>Get paid</h3><p>Our partner reviews the data within 30 days, then pays within 30 days of your invoice.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="who">
+    <div class="wrap who">
+      <div>
+        <p class="eyebrow">Who qualifies</p>
+        <h2>Built for established businesses.</h2>
+        <p class="intro">There's no fixed minimum amount of data. Our partner looks at how deep, broad and relevant your history is. Several years of records across multiple systems is a stronger fit.</p>
+        <div class="safety"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"></path><path d="M12 8v5M12 16h.01"></path></svg><p><b>Stay safe:</b> only share data or payment details through the partner's official registration site and the email addresses it lists there. Never respond to requests from anywhere else.</p></div>
+      </div>
+      <ul class="checks">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div><b>30+ full-time employees</b><span>with mature business operations.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div><b>Years of operating history</b><span>across communications, documents and business systems.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div><b>Records mainly in English</b><span>and a team that can work with our partner in English.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><div><b>US, UK and Canada prioritized</b><span>Other Western companies may be considered, depending on current demand.</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band tinted" id="protection">
+    <div class="wrap">
+      <p class="eyebrow">Your data stays protected</p>
+      <h2>Your customers’ contact details are removed.</h2>
+      <p class="intro">Names, emails, phone numbers and addresses are stripped out before your data is used. You keep ownership, and our partner follows the agreed terms.</p>
+      <div class="grid g2">
+        <div class="card"><h3>You keep ownership</h3><p>Your company retains ownership of the underlying data.</p></div>
+        <div class="card"><h3>Personal details removed</h3><p>Personally identifiable information is removed where relevant, and some datasets are rewritten to reduce ties to original records.</p></div>
+        <div class="card"><h3>Review samples first</h3><p>You can review representative samples before the prepared data is used.</p></div>
+        <div class="card"><h3>Limited access and retention</h3><p>Isolated pipelines, restricted access, agreed retention periods, and deletion on request under your terms.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <p class="eyebrow">Questions</p>
+      <h2>What business owners ask.</h2>
+      <div class="faq">
+        <details class="qa"><summary>Is this the same as selling my company or my data?</summary><p>No. Our partner licenses a copy of operational data under a written agreement. Your company keeps ownership of its data and keeps operating as normal.</p></details>
+        <details class="qa"><summary>How is the payout decided?</summary><p>Our partner evaluates each company individually, looking at dataset size, workflow complexity, data quality, the expertise it represents and how unique it is. The range our partner publishes is $100K–$2M+.</p></details>
+        <details class="qa"><summary>Do we need to clean up or anonymize our data first?</summary><p>No. Our partner has its own processes for de-identifying and transforming sensitive information.</p></details>
+        <details class="qa"><summary>When would my company get paid?</summary><p>After your data is transferred, our partner has 30 days to review and approve it. You then submit an invoice, and payment is made within 30 days of invoicing.</p></details>
+        <details class="qa"><summary>Should I check with my lawyer or clients first?</summary><p>It's wise to. Your records may include information covered by client contracts, confidentiality duties or privacy laws. Review our partner's agreement with your own advisor before sharing anything.</p></details>
+        <details class="qa"><summary>Who runs this page?</summary><p>This page is run by an independent referral partner, not by the data partner itself. If your company registers through our link and completes a qualifying partnership, our partner may pay us a referral fee. It costs your company nothing and doesn't change your offer.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="wrap">
+      <p class="eyebrow">Next step</p>
+      <h2>Find out what your company's records are worth.</h2>
+      <p class="intro">Registering is free, and the short AI interview tells you whether your company is a fit.</p>
+      <a class="cta lock-only start-q" href="#calc">Start the 3 questions <span aria-hidden="true">↑</span></a>
+      <a class="cta unlock-only" data-ref href="#">See if your company qualifies <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="disclose">
+  <div class="wrap">
+    <p><b>Disclosure:</b> This page is published by an independent referral partner. It is not operated, sponsored or endorsed by the data partner, and we may receive a referral fee if your company completes a qualifying partnership.</p>
+    <p>Program details, criteria and payout ranges are summarized from the data partner's published program terms as of November 3, 2026, and may change. Eligibility, offers and payments are decided solely by the data partner under its own terms. Example business profiles are not past deals.</p>
+  </div>
+</footer>
+
+<dialog class="handoff" id="handoff" aria-labelledby="handoff-title">
+  <div class="handoff-top">
+    <span class="handoff-badge">Great news!</span>
+    <h2 id="handoff-title">You’re a good fit.</h2>
+    <p>We’re going to get you started with micro1, our AI data partner.</p>
+  </div>
+  <div class="handoff-body">
+    <ol>
+      <li class="first"><div><b>Set up your account</b><span>On the next page, create your company account with your work email address, or continue with your company Google account.</span></div></li>
+      <li><div><b>Complete a short AI interview</b><span>micro1 uses it to confirm your company and data are a good fit.</span></div></li>
+      <li><div><b>Review your offer</b><span>Qualifying companies move on to partnership terms and a written agreement.</span></div></li>
+    </ol>
+    <a class="cta go" id="handoff-go" href="#">Set up my account <span aria-hidden="true">→</span></a>
+    <p class="countdown" aria-live="polite">Taking you there in <b id="handoff-secs">10</b> seconds…</p>
+    <div class="count-bar" aria-hidden="true"><i id="handoff-bar"></i></div>
+    <button type="button" class="stay" id="handoff-stay">Stay on this page</button>
+  </div>
+</dialog>
+
+<div class="sticky">
+  <div class="wrap">
+    <p class="lock-only"><b>Survey complete.</b> Answer 3 quick questions to see your range.</p>
+    <p class="unlock-only"><b>You're all set.</b> Your link is unlocked.</p>
+    <a class="cta lock-only" href="#calc" id="start-btn">Answer 3 questions <span aria-hidden="true">↑</span></a>
+    <a class="cta unlock-only" data-ref href="#">See if you qualify <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</div>
+
+<script>
+// Company referral link. Buttons stay locked until the visitor answers the three questions.
+const REFERRAL_URL = 'https://company.micro1.ai/register/?referralCode=6aaedaf0-30d2-4964-b560-5fdea2c640a4&utm_source=referral&utm_medium=share&utm_campaign=job_referral';
+
+let unlocked = false;
+try { unlocked = sessionStorage.getItem('dp-unlocked') === '1'; } catch {}
+function applyLock() {
+  document.body.classList.toggle('unlocked', unlocked);
+  for (const a of document.querySelectorAll('[data-ref]')) {
+    if (unlocked) {
+      a.href = REFERRAL_URL; a.removeAttribute('target');
+      a.removeAttribute('aria-disabled');
+    } else {
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+      a.setAttribute('role', 'link');
+    }
+  }
+}
+function decline() {
+  document.body.classList.add('declined');
+  document.getElementById('hint').hidden = true;
+  const note = document.querySelector('.sticky p.lock-only');
+  note.innerHTML = '<b>Thanks for checking.</b> Your company isn’t eligible right now.';
+}
+function unlock() {
+  document.body.classList.remove('declined');
+  unlocked = true;
+  try { sessionStorage.setItem('dp-unlocked', '1'); } catch {}
+  document.getElementById('hint').hidden = true;
+  applyLock();
+}
+const goToQuestions = () => document.getElementById('calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+// Before leaving, explain what happens next, then continue automatically after a countdown.
+const handoff = document.getElementById('handoff');
+const REDIRECT_SECONDS = 10;
+let timer = null;
+function stopCountdown() { clearInterval(timer); timer = null; }
+function openHandoff() {
+  let fit = 'strong';
+  try { fit = sessionStorage.getItem('dp-fit') || 'strong'; } catch {}
+  document.getElementById('handoff-title').textContent = fit === 'maybe' ? 'You could be a good fit.' : 'You’re a good fit.';
+  document.getElementById('handoff-go').href = REFERRAL_URL;
+  const bar = document.getElementById('handoff-bar');
+  const secs = document.getElementById('handoff-secs');
+  let left = REDIRECT_SECONDS;
+  secs.textContent = left;
+  bar.style.transition = 'none'; bar.style.transform = 'scaleX(1)';
+  handoff.showModal();
+  requestAnimationFrame(() => { bar.style.transition = `transform ${REDIRECT_SECONDS}s linear`; bar.style.transform = 'scaleX(0)'; });
+  stopCountdown();
+  timer = setInterval(() => {
+    left -= 1;
+    secs.textContent = Math.max(left, 0);
+    if (left <= 0) { stopCountdown(); location.href = REFERRAL_URL; }
+  }, 1000);
+}
+document.getElementById('handoff-stay').addEventListener('click', () => handoff.close());
+handoff.addEventListener('close', stopCountdown);
+handoff.addEventListener('click', (e) => { if (e.target === handoff) handoff.close(); });
+document.getElementById('handoff-go').addEventListener('click', stopCountdown);
+
+document.addEventListener('click', (e) => {
+  const live = e.target.closest('[data-ref]:not([aria-disabled=true])');
+  if (live && unlocked) { e.preventDefault(); openHandoff(); return; }
+  if (!e.target.closest('[data-ref][aria-disabled=true]')) return;
+  e.preventDefault();
+  document.getElementById('hint').hidden = false;
+  goToQuestions();
+});
+for (const b of document.querySelectorAll('#start-btn, .start-q')) b.addEventListener('click', (e) => { e.preventDefault(); goToQuestions(); });
+applyLock();
+
+// Optional personal greeting from the survey redirect, e.g. ?first=Jamie
+const first = new URLSearchParams(location.search).get('first');
+if (first && /^[\p{L}' -]{1,30}$/u.test(first.trim())) {
+  document.getElementById('greeting').textContent = `Thanks, ${first.trim()}. Your survey is complete.`;
+}
+
+const SYSTEM_NAMES = { email: 'Email', docs: 'Documents', chat: 'Team chat', crm: 'CRM', tickets: 'Support tickets', kb: 'Knowledge base' };
+// Specialist fields carry more domain expertise, one of the factors our partner weighs.
+const EXPERTISE = { accounting: 'expert', legal: 'expert', medical: 'expert', tech: 'technical', services: 'general', trades: 'general', other: 'general' };
+
+// Places a company inside our partner's published $100K–$2M+ range using the factors our partner lists:
+// dataset size and volume, breadth of systems, historical depth, and domain expertise.
+// It is an illustration of relative position, not an estimate from our partner.
+const money = (n) => n >= 1e6 ? `$${(n / 1e6).toFixed(n % 1e6 ? 1 : 0)}M` : `$${Math.round(n / 1e3)}K`;
+function illustrate(e, y, systems, ind) {
+  const size = Math.min(1, Math.log(e / 30 + 1) / Math.log(500 / 30 + 1));
+  const depth = Math.min(1, y / 12);
+  const breadth = systems / 6;
+  const expertise = { expert: 1, technical: 0.75, general: 0.45 }[ind];
+  const score = 0.35 * size + 0.25 * depth + 0.25 * breadth + 0.15 * expertise;
+  const round = (n) => Math.round(n / 10000) * 10000;
+  const low = round(100000 + score * score * 1100000);
+  const high = round(Math.min(2000000, low * 2.4));
+  return score > 0.9 ? `${money(low)}–$2M+` : `${money(low)}–${money(high)}`;
+}
+
+const answers = {};
+const panes = [...document.querySelectorAll('.pane')];
+function show(step) {
+  for (const p of panes) p.hidden = +p.dataset.step !== step;
+  document.getElementById('prog').style.width = `${Math.min(step, 3) / 3 * 100}%`;
+  document.getElementById('pill').textContent = step > 3 ? 'Your result' : step === 1 ? 'Start here first · Question 1 of 3' : `Question ${step} of 3`;
+  const pane = panes[step - 1];
+  for (const b of pane.querySelectorAll('.opt')) b.setAttribute('aria-pressed', String(b.dataset.v === answers[b.parentElement.dataset.key]));
+}
+
+function showResult({ ind, emp, yrs, systems = 3, label }) {
+  const e = +emp, y = +yrs;
+  let fit, tag, text;
+  if (e < 30) {
+    fit = 'no'; tag = 'Not a fit yet';
+    text = 'Our partner works with companies that have 30 or more full-time employees, and yours is below that minimum. Thanks for checking. If your team grows, come back and try again.';
+  } else if (y < 2) {
+    fit = 'maybe'; tag = 'Possible fit';
+    text = 'You meet the size requirement. Companies with several years of records are a stronger fit, so register to see how our partner rates yours.';
+  } else {
+    fit = 'strong'; tag = 'Strong fit';
+    text = 'Your answers match our partner’s published criteria. Our partner prioritizes companies in the US, UK and Canada with records mainly in English.';
+  }
+  const r = document.getElementById('result');
+  r.dataset.fit = fit;
+  document.getElementById('r-summary').textContent = label;
+  document.getElementById('r-amount').textContent = fit === 'no' ? 'Below our partner’s minimum' : illustrate(e, y, systems, EXPERTISE[ind] || ind);
+  document.getElementById('r-tag').textContent = tag;
+  document.getElementById('r-text').textContent = text;
+  show(4);
+  return fit;
+}
+
+for (const group of document.querySelectorAll('.opts')) {
+  group.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.opt');
+    if (!b) return;
+    answers[group.dataset.key] = b.dataset.v;
+    const step = +group.closest('.pane').dataset.step;
+    if (step < 3) return show(step + 1);
+    const pick = (k) => document.querySelector(`[data-key=${k}] [data-v="${answers[k]}"] b`).textContent;
+    const years = { 1: 'Under 2 years', 3: '2–4 years', 7: '5–9 years', 12: '10+ years' }[answers.yrs];
+    const fit = showResult({ ...answers, label: `${pick('ind')} · ${pick('emp')} employees · ${years} of records` });
+    try { sessionStorage.setItem('dp-fit', fit); } catch {}
+    if (fit === 'no') decline(); else unlock();
+  });
+}
+for (const b of document.querySelectorAll('.back')) b.addEventListener('click', () => show(+b.closest('.pane').dataset.step - 1));
+document.querySelector('.restart').addEventListener('click', () => {
+  for (const k in answers) delete answers[k];
+  if (!unlocked) {
+    document.body.classList.remove('declined');
+    document.querySelector('.sticky p.lock-only').innerHTML = '<b>Survey complete.</b> Answer 3 quick questions to see your range.';
+  }
+  show(1);
+});
+
+// Hypothetical example profiles, valued with the same calculator.
+const EXAMPLES = [
+  {
+    kind: "Professional services",
+    name: "Regional accounting firm",
+    ind: "expert",
+    emp: 45,
+    yrs: 9,
+    sys: [
+      "email",
+      "docs",
+      "crm",
+      "kb"
+    ],
+    img: "https://images.unsplash.com/photo-1713461983836-de0a45009424?auto=format&fit=crop&w=640&h=400&q=70",
+    alt: "Accountant pointing at a calculator on a desk"
+  },
+  {
+    kind: "Legal",
+    name: "Law firm",
+    ind: "expert",
+    emp: 60,
+    yrs: 15,
+    sys: [
+      "email",
+      "docs",
+      "crm",
+      "chat",
+      "kb"
+    ],
+    img: "https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=640&h=400&q=70",
+    alt: "Shelves of law books"
+  },
+  {
+    kind: "Healthcare",
+    name: "Dental practice",
+    ind: "expert",
+    emp: 35,
+    yrs: 12,
+    sys: [
+      "email",
+      "docs",
+      "crm"
+    ],
+    img: "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=640&h=400&q=70",
+    alt: "Modern dental office with treatment chair"
+  },
+  {
+    kind: "Financial services",
+    name: "Insurance agency",
+    ind: "expert",
+    emp: 40,
+    yrs: 10,
+    sys: [
+      "email",
+      "docs",
+      "crm",
+      "tickets"
+    ],
+    img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=640&h=400&q=70",
+    alt: "Insurance agent reviewing documents at a laptop"
+  },
+  {
+    kind: "Trades and services",
+    name: "Home services company",
+    ind: "general",
+    emp: 80,
+    yrs: 6,
+    sys: [
+      "email",
+      "docs",
+      "crm",
+      "tickets"
+    ],
+    img: "https://images.unsplash.com/photo-1770625467384-304e461ef1be?auto=format&fit=crop&w=640&h=400&q=70",
+    alt: "Technician adjusting a wall thermostat"
+  },
+  {
+    kind: "Engineering",
+    name: "Architecture and engineering firm",
+    ind: "technical",
+    emp: 55,
+    yrs: 18,
+    sys: [
+      "email",
+      "docs",
+      "chat",
+      "kb"
+    ],
+    img: "https://images.unsplash.com/photo-1598368195835-91e67f80c9d7?auto=format&fit=crop&w=640&h=400&q=70",
+    alt: "Designer sketching plans on paper"
+  },
+  {
+    kind: "Technology",
+    name: "Software company",
+    ind: "technical",
+    emp: 120,
+    yrs: 7,
+    sys: [
+      "email",
+      "docs",
+      "chat",
+      "crm",
+      "tickets",
+      "kb"
+    ],
+    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=640&h=400&q=70",
+    alt: "Software team working together on laptops"
+  },
+  {
+    kind: "Logistics",
+    name: "Logistics company",
+    ind: "general",
+    emp: 150,
+    yrs: 9,
+    sys: [
+      "email",
+      "docs",
+      "chat",
+      "crm",
+      "tickets"
+    ],
+    img: "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=640&h=400&q=70",
+    alt: "Large warehouse with stocked shelving"
+  }
+];
+const grid = document.getElementById('biz-grid');
+for (const ex of EXAMPLES) {
+  const card = document.createElement('article');
+  card.className = 'card biz';
+  card.innerHTML = `<img class="biz-img" width="640" height="400" loading="lazy" decoding="async" alt=""><p class="kind"></p><h3></h3>
+    <dl><dt>Employees</dt><dd></dd><dt>Records</dt><dd></dd><dt class="sys">Systems</dt><dd class="sys"></dd></dl>
+    <p class="est"><span>Potential range</span><b></b></p>
+    <button type="button">See this result</button>`;
+  const pic = card.querySelector('.biz-img');
+  pic.src = ex.img;
+  pic.alt = ex.alt;
+  card.querySelector('.kind').textContent = ex.kind;
+  card.querySelector('h3').textContent = ex.name;
+  const dd = card.querySelectorAll('dd');
+  dd[0].textContent = ex.emp;
+  dd[1].textContent = `${ex.yrs} years`;
+  dd[2].textContent = ex.sys.map((s) => SYSTEM_NAMES[s]).join(', ');
+  card.querySelector('.est b').textContent = illustrate(ex.emp, ex.yrs, ex.sys.length, ex.ind);
+  card.querySelector('button').addEventListener('click', () => {
+    showResult({ ind: ex.ind, emp: ex.emp, yrs: ex.yrs, systems: ex.sys.length, label: `Example: ${ex.name} · ${ex.emp} employees · ${ex.yrs} years of records` });
+    document.getElementById('calc').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+  grid.appendChild(card);
+}
+const SAMPLES = {"email":{"orig":"<dl class=\"meta\"><dt>From</dt><dd><span class=\"pii\">Dana Whitfield &lt;dana@harbor-cpa.example&gt;</span></dd><dt>To</dt><dd><span class=\"pii\">Marcus Lee &lt;marcus@leebuilders.example&gt;</span></dd><dt>Subject</dt><dd>Q3 estimated tax for <span class=\"pii\">Lee Builders</span></dd></dl><p>Hi <span class=\"pii\">Marcus</span>,</p><p>Based on your Q3 numbers, revenue is up 14% on last quarter, so we recommend an estimated payment of $18,400 by September 15 to avoid an underpayment penalty.</p><p>Can you send the September equipment invoices before then? Call me at <span class=\"pii\">(614) 555-0142</span> with any questions.</p>","shared":"<dl class=\"meta\"><dt>From</dt><dd><span class=\"tok\">Staff 01</span> <span class=\"tok\">Email</span></dd><dt>To</dt><dd><span class=\"tok\">Client 01</span> <span class=\"tok\">Email</span></dd><dt>Subject</dt><dd>Q3 estimated tax for <span class=\"tok\">Company 01</span></dd></dl><p>Hi <span class=\"tok\">Person 01</span>,</p><p>Based on your Q3 numbers, revenue is up 14% on last quarter, so we recommend an estimated payment of $18,400 by September 15 to avoid an underpayment penalty.</p><p>Can you send the September equipment invoices before then? Call me at <span class=\"tok\">Phone</span> with any questions.</p>"},"ticket":{"orig":"<dl class=\"meta\"><dt>Ticket</dt><dd>#48213 · Priority: high</dd><dt>Customer</dt><dd><span class=\"pii\">Angela Torres</span>, <span class=\"pii\">22 Maple Ct, Dayton, OH</span></dd><dt>Assigned</dt><dd><span class=\"pii\">Ray Collins</span>, HVAC technician</dd></dl><p><b>Issue:</b> Upstairs AC running but not cooling. Thermostat set to 70°, rooms reading 81°.</p><p><b>Resolution:</b> Found a frozen evaporator coil caused by a clogged filter. Replaced the filter, thawed the coil, checked refrigerant pressure (normal). Recommended a spring maintenance plan.</p>","shared":"<dl class=\"meta\"><dt>Ticket</dt><dd>#48213 · Priority: high</dd><dt>Customer</dt><dd><span class=\"tok\">Customer 01</span>, <span class=\"tok\">Address</span></dd><dt>Assigned</dt><dd><span class=\"tok\">Technician 03</span>, HVAC technician</dd></dl><p><b>Issue:</b> Upstairs AC running but not cooling. Thermostat set to 70°, rooms reading 81°.</p><p><b>Resolution:</b> Found a frozen evaporator coil caused by a clogged filter. Replaced the filter, thawed the coil, checked refrigerant pressure (normal). Recommended a spring maintenance plan.</p>"},"sop":{"orig":"<dl class=\"meta\"><dt>Document</dt><dd>New client onboarding</dd><dt>Owner</dt><dd><span class=\"pii\">Jordan Pike</span>, Operations</dd><dt>Updated</dt><dd>March 2025</dd></dl><ol><li>Send the welcome packet within 24 hours of signing.</li><li>Collect the prior three years of returns and bank statements.</li><li>Schedule a 45-minute kickoff call.</li><li>Set up the client folder and recurring reminders.</li><li>Assign a lead preparer and a reviewer.</li></ol>","shared":"<dl class=\"meta\"><dt>Document</dt><dd>New client onboarding</dd><dt>Owner</dt><dd><span class=\"tok\">Person 04</span>, Operations</dd><dt>Updated</dt><dd>March 2025</dd></dl><ol><li>Send the welcome packet within 24 hours of signing.</li><li>Collect the prior three years of returns and bank statements.</li><li>Schedule a 45-minute kickoff call.</li><li>Set up the client folder and recurring reminders.</li><li>Assign a lead preparer and a reviewer.</li></ol>"},"crm":{"orig":"<dl class=\"meta\"><dt>Account</dt><dd><span class=\"pii\">Brightline Dental Group</span></dd><dt>Contact</dt><dd><span class=\"pii\">Dr. Priya Shah</span>, Practice owner</dd><dt>Stage</dt><dd>Proposal sent · $42,000 per year</dd></dl><p><b>Notes:</b> Three locations, moving off paper intake forms. Main concern is staff training time. Asked for a phased rollout starting with one office in January.</p><p><b>Next step:</b> Follow-up call Tuesday to walk through the training plan.</p>","shared":"<dl class=\"meta\"><dt>Account</dt><dd><span class=\"tok\">Company 07</span></dd><dt>Contact</dt><dd><span class=\"tok\">Person 09</span>, Practice owner</dd><dt>Stage</dt><dd>Proposal sent · $42,000 per year</dd></dl><p><b>Notes:</b> Three locations, moving off paper intake forms. Main concern is staff training time. Asked for a phased rollout starting with one office in January.</p><p><b>Next step:</b> Follow-up call Tuesday to walk through the training plan.</p>"}};
+function showSample(k) {
+  document.getElementById('s-orig').innerHTML = SAMPLES[k].orig;
+  document.getElementById('s-shared').innerHTML = SAMPLES[k].shared;
+  for (const t of document.querySelectorAll('[data-sample]')) t.setAttribute('aria-selected', String(t.dataset.sample === k));
+  document.getElementById('sample-panes').setAttribute('aria-labelledby', 'tab-' + k);
+}
+for (const t of document.querySelectorAll('[data-sample]')) t.addEventListener('click', () => showSample(t.dataset.sample));
+showSample('email');
+show(1);
+</script>
+</body>
+</html>
